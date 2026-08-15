@@ -17,7 +17,7 @@
 - [x] Phase 3 — ledger + reconstruction/state machines + sealing ✅ deterministic seal, tamper guards, LedgerBuilder
 - [x] Phase 4 — deterministic feature engine ✅ pure, digest-stable, missing≠zero
 - [x] Phase 5 — real-student twin ✅ BB correctness+shrinkage, hierarchical log-time, gated associations, evidence ladder
-- [ ] Phase 6 — prequential fidelity + abstention
+- [x] Phase 6 — prequential fidelity + abstention ✅ prequential Brier/ECE/coverage, gate → COLLECT_MORE_EVIDENCE
 - [ ] Phase 7 — counterfactual simulator
 - [ ] Phase 8 — deployable policy DSL + candidate generator
 - [ ] Phase 9 — robust optimizer

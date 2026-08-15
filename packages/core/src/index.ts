@@ -32,3 +32,7 @@ export {
   logGamma,
   meanVar,
 } from './twin/stats.js';
+
+// Prequential fidelity + abstention gate (Phase 6).
+export { evaluateFidelity, policySearchGate } from './fidelity/evaluate.js';
+export { DEFAULT_FIDELITY_CONFIG, type FidelityConfig } from './fidelity/config.js';
