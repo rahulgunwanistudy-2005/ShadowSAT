@@ -75,6 +75,16 @@ importers:
         specifier: workspace:*
         version: link:../contracts
 
+  packages/persistence:
+    dependencies:
+      '@shadowsat/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
+      '@shadowsat/core':
+        specifier: workspace:*
+        version: link:../core
+
 packages:
 
   '@ampproject/remapping@2.3.0':
