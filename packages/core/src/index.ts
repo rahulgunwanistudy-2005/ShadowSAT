@@ -17,3 +17,7 @@ export {
   type ReconstructOptions,
 } from './telemetry/reconstruct.js';
 export { LedgerBuilder, type LedgerBuilderOptions } from './telemetry/ledger-builder.js';
+
+// Feature engine (Phase 4).
+export { extractAttemptFeatures } from './features/extract.js';
+export { DEFAULT_FEATURE_CONFIG, type FeatureConfig } from './features/config.js';
