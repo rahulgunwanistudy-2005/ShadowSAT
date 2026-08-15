@@ -64,6 +64,7 @@ export function extractAttemptFeatures(
     learnerId: sealed.learnerId,
     contentVersion: sealed.contentVersion,
     sealedDigest: sealed.sealedDigest,
+    evidenceClass: sealed.evidenceClass,
     plannedCount,
     engagedCount,
     answeredCount,

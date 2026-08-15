@@ -16,7 +16,7 @@
 - [ ] Phase 2 — minimal real attempt instrumentation shell (web) — DEFERRED: event contracts defined; web runner will emit them after engine core lands
 - [x] Phase 3 — ledger + reconstruction/state machines + sealing ✅ deterministic seal, tamper guards, LedgerBuilder
 - [x] Phase 4 — deterministic feature engine ✅ pure, digest-stable, missing≠zero
-- [ ] Phase 5 — real-student twin
+- [x] Phase 5 — real-student twin ✅ BB correctness+shrinkage, hierarchical log-time, gated associations, evidence ladder
 - [ ] Phase 6 — prequential fidelity + abstention
 - [ ] Phase 7 — counterfactual simulator
 - [ ] Phase 8 — deployable policy DSL + candidate generator

@@ -8,6 +8,7 @@ import {
   type GridInQuestion,
   type McqQuestion,
   type Question,
+  type ShadowEvent,
 } from '@shadowsat/contracts';
 import { LedgerBuilder } from '../telemetry/ledger-builder.js';
 import { reconstructAttempt, type QuestionResolver } from '../telemetry/reconstruct.js';
@@ -57,7 +58,7 @@ const resolver: QuestionResolver = {
   getQuestion: (id) => (({ q1, q2 }) as Record<string, Question>)[id as string],
 };
 
-function seal(build: (b: LedgerBuilder) => readonly import('@shadowsat/contracts').ShadowEvent[]) {
+function seal(build: (b: LedgerBuilder) => readonly ShadowEvent[]) {
   const b = new LedgerBuilder({
     attemptId: asAttemptId('a1'),
     sessionId: asSessionId('s1'),

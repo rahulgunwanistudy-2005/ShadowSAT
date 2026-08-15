@@ -21,3 +21,14 @@ export { LedgerBuilder, type LedgerBuilderOptions } from './telemetry/ledger-bui
 // Feature engine (Phase 4).
 export { extractAttemptFeatures } from './features/extract.js';
 export { DEFAULT_FEATURE_CONFIG, type FeatureConfig } from './features/config.js';
+
+// Real-student twin (Phase 5).
+export { fitTwin } from './twin/fit.js';
+export { DEFAULT_TWIN_CONFIG, type TwinConfig } from './twin/config.js';
+export {
+  betaQuantile,
+  regularizedIncompleteBeta,
+  normalQuantile,
+  logGamma,
+  meanVar,
+} from './twin/stats.js';

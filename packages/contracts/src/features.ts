@@ -1,5 +1,6 @@
 import type { AttemptId, LearnerId, QuestionId, ContentVersion, Sha256Hex } from './brand.js';
 import type { Section, Difficulty } from './content.js';
+import type { EvidenceClass } from './version.js';
 
 /**
  * Deterministic per-question behavioral features. Derived purely from a sealed
@@ -39,6 +40,8 @@ export interface AttemptFeatures {
   readonly contentVersion: ContentVersion;
   /** Content address of the sealed attempt these features were derived from. */
   readonly sealedDigest: Sha256Hex;
+  /** Inherited from the sealed attempt; the twin refuses to mix classes. */
+  readonly evidenceClass: EvidenceClass;
   readonly plannedCount: number;
   readonly engagedCount: number;
   readonly answeredCount: number;
