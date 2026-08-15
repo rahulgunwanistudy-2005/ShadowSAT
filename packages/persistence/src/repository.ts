@@ -209,8 +209,17 @@ export class LearnerRepository {
         `bundle schema v${bundle.schemaVersion} newer than engine v${SCHEMA_VERSION}`,
       );
     }
-    if (!bundle.learnerId || !Array.isArray(bundle.attempts)) {
+    if (
+      typeof bundle.learnerId !== 'string' ||
+      !bundle.learnerId ||
+      !Array.isArray(bundle.attempts)
+    ) {
       throw new ImportError('bundle missing learnerId or attempts');
+    }
+    for (const a of bundle.attempts) {
+      if (!a || typeof a.attemptId !== 'string' || !Array.isArray(a.events)) {
+        throw new ImportError('bundle contains a malformed attempt (need attemptId + events[])');
+      }
     }
     const id = bundle.learnerId;
     await this.createLearner(id);

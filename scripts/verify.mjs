@@ -24,6 +24,14 @@ const steps = [
     args: ['run', 'build:web'],
     when: () => existsSync(resolve(repoRoot, 'apps/web/package.json')),
   },
+  {
+    // Requires `npx playwright install` (browser binaries). Opt-in so the gate
+    // stays runnable everywhere; CI sets SHADOWSAT_E2E=1 after installing browsers.
+    name: 'e2e',
+    cmd: 'pnpm',
+    args: ['run', 'e2e'],
+    when: () => process.env.SHADOWSAT_E2E === '1',
+  },
 ];
 
 const only = process.argv[2]; // optional: run a single step by name
