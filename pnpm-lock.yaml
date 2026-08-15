@@ -109,6 +109,18 @@ importers:
         specifier: workspace:*
         version: link:../contracts
 
+  packages/eval:
+    dependencies:
+      '@shadowsat/content':
+        specifier: workspace:*
+        version: link:../content
+      '@shadowsat/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@shadowsat/core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/persistence:
     dependencies:
       '@shadowsat/contracts':

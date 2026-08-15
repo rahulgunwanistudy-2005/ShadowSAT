@@ -24,7 +24,7 @@
 - [x] Phase 10 — decision receipts + replay CLI ✅ content-addressed receipt, pnpm shadowsat replay-receipt regenerates digest
 - [x] Phase 11 — policy-aware retest/verification ✅ RETAIN/REVISE/REVOKE/COLLECT, CLI closes loop end-to-end
 - [x] Phase 12 — longitudinal state + migrations ✅ KV drivers (memory+IndexedDB), repository, migrations, export/import, corruption/delete
-- [ ] Phase 13 — isolated synthetic truth/oracle eval harness
+- [x] Phase 13 — isolated synthetic truth/oracle eval harness ✅ recovery + regret under known truth, firewalled
 - [ ] Phase 14 — baselines/ablations/sensitivity/stress
 - [ ] Phase 15 — performance/local execution
 - [ ] Phase 16 — privacy/security/failure hardening
