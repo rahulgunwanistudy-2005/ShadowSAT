@@ -6,3 +6,14 @@ export { Rng, rngFromSeed } from './rng/rng.js';
 
 // Trusted grading (Phase 1).
 export { gradeQuestion, questionDigest } from './grading/grader.js';
+
+// Ledger reconstruction & sealing (Phase 3).
+export {
+  reconstructAttempt,
+  validateLedger,
+  type QuestionResolver,
+  type LedgerProblem,
+  type ReconstructionResult,
+  type ReconstructOptions,
+} from './telemetry/reconstruct.js';
+export { LedgerBuilder, type LedgerBuilderOptions } from './telemetry/ledger-builder.js';
