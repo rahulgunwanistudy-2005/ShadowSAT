@@ -1,0 +1,41 @@
+## Task: ShadowSAT full engine build (phased)
+
+## Goal: A local-first behavioral-twin + counterfactual SAT policy engine where a real learner's telemetry flows end-to-end to an auditable policy decision and retest, per the manifesto.
+
+### Global constraints (see memory: shadowsat-hard-laws)
+
+- Prod/eval firewall: `apps/*`, `packages/core`, `packages/contracts` MUST NOT import `packages/eval/truth` or oracle. CI-enforced.
+- Client untrusted: primitive events only; correctness derived by trusted grader.
+- Determinism: no Math.random in critical paths; canonical serialization + SHA-256; seeded sims.
+- Statistical honesty: abstain on sparse data; no causal/score claims.
+
+### Phase plan (0 → 19)
+
+- [x] Phase 0 — constitution/repro: monorepo, strict TS, lint/format, PRNG, canonical serialize, SHA-256, versions, import-boundary CI, `pnpm verify` skeleton ✅ verify green (24 tests)
+- [ ] Phase 1 — original content micro-bank + trusted grader
+- [ ] Phase 2 — minimal real attempt instrumentation shell (web)
+- [ ] Phase 3 — ledger + reconstruction/state machines + sealing
+- [ ] Phase 4 — deterministic feature engine
+- [ ] Phase 5 — real-student twin
+- [ ] Phase 6 — prequential fidelity + abstention
+- [ ] Phase 7 — counterfactual simulator
+- [ ] Phase 8 — deployable policy DSL + candidate generator
+- [ ] Phase 9 — robust optimizer
+- [ ] Phase 10 — decision receipts + replay CLI
+- [ ] Phase 11 — policy-aware retest/verification
+- [ ] Phase 12 — longitudinal state + migrations
+- [ ] Phase 13 — isolated synthetic truth/oracle eval harness
+- [ ] Phase 14 — baselines/ablations/sensitivity/stress
+- [ ] Phase 15 — performance/local execution
+- [ ] Phase 16 — privacy/security/failure hardening
+- [ ] Phase 17 — minimal judge UX polish (5 screens)
+- [ ] Phase 18 — privacy-safe real pilot mode
+- [ ] Phase 19 — adversarial audit; fix all P0/P1
+
+### Stack (confirmed)
+
+pnpm monorepo · strict TS · Vitest + fast-check · apps/web = Vite + React + TS · apps/cli via tsx · IndexedDB · Web Worker · service worker · `pnpm verify` one-command gate.
+
+### Review
+
+(filled per phase)

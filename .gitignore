@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.vite/
+.turbo/
+playwright-report/
+test-results/
+*.local
+.env
+.env.*
+!.env.example
+artifacts/observed/*
+!artifacts/observed/.gitkeep

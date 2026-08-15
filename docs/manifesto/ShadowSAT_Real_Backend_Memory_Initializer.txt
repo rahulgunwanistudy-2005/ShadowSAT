@@ -1,0 +1,96 @@
+SHADOWSAT REAL-BACKEND COMPACT MEMORY INITIALIZER
+
+MISSION: Build the complete intended ShadowSAT engine for real users with minimal frontend. Production personalization MUST be derived from actual student attempts and actual interaction telemetry. Synthetic personas/history are TEST/EVALUATION ONLY and must never feed a normal learner twin or production policy decision.
+
+PRODUCT: local-first behavioral twin + counterfactual test-policy optimizer for SAT-style timed practice. NOT chatbot, generic tutor, root-cause dashboard, question generator, or official score predictor.
+
+REAL PRODUCTION LOOP:
+real timed attempt → primitive append-only events → deterministic reconstruction + trusted grading → deterministic features → real-student uncertainty-aware twin → prequential fidelity/abstention gate → posterior world sampling → finite interpretable deployable policies → thousands of actual seeded counterfactual timed-module simulations → robust KEEP/CHANGE/COLLECT_MORE_EVIDENCE → immutable receipt → real policy-aware retest → refit → RETAIN/REVISE/REVOKE.
+
+COUNTERFACTUAL FUTURES ARE SIMULATED BY DEFINITION; THEIR INPUT STATE MUST COME FROM REAL OBSERVED STUDENT EVIDENCE.
+
+PRODUCTION/EVAL FIREWALL:
+- `packages/eval/truth` and oracle personas are isolated test-only code.
+- `apps/web`, `apps/cli`, `packages/core` may NEVER import hidden truth/persona modules.
+- production artifact evidenceClass=`observed-user-telemetry`.
+- synthetic artifact evidenceClass=`synthetic-engineering-evaluation`.
+- CI enforces import boundaries.
+
+MINIMAL FRONTEND IS INSTRUMENTATION ONLY:
+Attempt Runner + Twin Summary + Policy Receipt + Retest/Verification. Build a basic real attempt runner early because real timing/navigation/answer-change/tool/flag/revisit telemetry cannot exist without instrumentation. No dashboard/social/auth/chat polish before engine completion.
+
+EVENT TRUST:
+Use versioned discriminated primitive events: AttemptStarted, QuestionPresented, AnswerSelected/Changed, FlagChanged, NavigationOccurred, ToolInvoked, ConfidenceRecorded, QuestionSubmitted, AttemptSubmitted. Event envelope includes event/session/attempt IDs, deterministic sequence, schema version, monotonic elapsed ms. Ledger append-only. Correctness is derived by trusted grader from immutable original content; NEVER trust client `isCorrect` or client behavioral summaries.
+
+CONTENT:
+Original SAT-style micro-bank only; immutable question/content version, answer key, tags, tool eligibility, provenance=`original`, digest. Do not copy College Board questions. Content metadata quality is part of backend validity.
+
+REAL LEARNER STATE:
+Persist raw events, sealed attempts, graded outcomes, features, twin snapshots, fidelity reports, candidate sets, simulation summaries, receipts, deployed policy, verification receipts. Local learner ID, no required PII. State survives refresh/restart/offline use.
+
+TWIN:
+Fit only from real sealed learner attempts in production. Sparse-data/interpretable: Beta-Binomial predictive correctness with shrinkage; robust log-time distributions with hierarchical fallback; operationalized stall; review/revisit; answer-change ASSOCIATION with shrinkage; tool-use ASSOCIATION only in eligible/supported contexts; late-module drift only with evidence; confidence calibration only if student supplied confidence. Missing remains missing. Posterior uncertainty propagates. Never call predictive correctness "true mastery" or observed associations causal.
+
+COLD START:
+NO_EVIDENCE→INSUFFICIENT→EXPLORATORY→MODERATE→HIGH. New user takes compact real baseline module. If not enough evidence, engine returns COLLECT_MORE_EVIDENCE with targeted timed observations. Never fake personalization from defaults.
+
+REAL FIDELITY:
+Use chronological/prequential validation: fit earlier history, predict later real attempt, compare predictions to observed behavior. Metrics may include Brier/ECE, timing error/coverage, completion prediction, behavior-rate error. Report counts, covered contexts, unsupported dimensions, metrics, status/reasons. No cosmetic twin-accuracy scalar. Fidelity gates policy search.
+
+SIMULATION:
+Pure deterministic timed-module state machine. Inputs=current real learner twin + posterior world + original module blueprint + candidate policy + config + explicit seed. Models time/correctness uncertainty, exhaustion, stalls, review/changes/tool behavior/late pressure only where supported. Exact executed world count shown. No fake animation. Core independent of Web Worker.
+
+POLICIES:
+Finite typed interpretable DSL with rules ShadowSAT can actually deploy in the Attempt Runner: class-specific stall thresholds, flag/move-on, review budget, two-pass behavior, confidence rule only if evidence exists, tool-first only eligible/supported, low-time endgame. Reject policies containing actions UI cannot execute/cue.
+
+OPTIMIZER:
+Calculate distributions for correct, completion, unanswered, reserve, variance/lower tail, complexity/stress. Transparent robust utility with documented configurable lambdas. Sensitivity-test all consequential weights. Switch only if minimum expected utility delta AND posterior P(new>current) threshold pass. Else KEEP. If evidence/decision uncertainty poor, COLLECT_MORE_EVIDENCE.
+
+RECEIPT:
+Immutable/content-addressed, includes learner evidence/sealed attempt/twin/fidelity/content/candidate/config hashes; exact world count; seed schedule; objective; current/selected/runner-up; distributions/CIs; switch probability; utility delta; reason codes; unsupported dimensions; engine version; hash. CLI replay regenerates digest.
+
+REAL CLOSED LOOP:
+Deploy selected policy in actual Attempt Runner using cues. Student completes another real timed module. Capture real events, refit, compare observed retest behavior with prior predictions, then RETAIN/REVISE/REVOKE/COLLECT_MORE_EVIDENCE. Allowed evidence claims concern observed per-learner behavior, not causal/general SAT-score improvement.
+
+OFFLINE:
+After initial load, real attempt→ledger→grading→features→twin→fidelity→simulation→policy→receipt→retest→verification must work offline using pure TypeScript core + IndexedDB + Web Worker + service worker. Network/LLM not required.
+
+BUILD ORDER:
+0 constitution/repro/determinism
+1 original content + trusted grader
+2 minimal real attempt instrumentation shell
+3 ledger + reconstruction/state machines
+4 deterministic feature engine
+5 real-student twin
+6 prequential fidelity + abstention
+7 real counterfactual simulator
+8 deployable policy DSL
+9 robust optimizer
+10 immutable receipts + replay
+11 real policy-aware retest/verification
+12 longitudinal state + migrations
+13 isolated synthetic truth/oracle evaluation ONLY
+14 baselines/ablations/sensitivity/stress
+15 performance/local execution
+16 privacy/security/failure hardening
+17 minimal judge UX
+18 optional privacy-safe real pilot mode
+19 Claude adversarial audit; fix all P0/P1.
+
+CRITICAL ACCEPTANCE TEST:
+A brand-new human user with ZERO synthetic history can open ShadowSAT, take a real original timed module, create a real event ledger, fit real learner state, receive honest collect-more-evidence or policy action, run real local counterfactual search, get a real receipt, take a second real policy-aware module, have that real retest update the twin and retain/revise/revoke policy, persist across restart, and repeat offline. If this does not work, project is incomplete. Seeded Judge replay does NOT satisfy this gate.
+
+EVALUATION SYNTHETICS:
+Hidden personas/oracle exist only to validate estimator recovery and regret because hidden truth is unavailable for real users. Truth generator must not import fitted inference internals and production must not import truth. Synthetic benchmarks are labeled synthetic. They are never the user's product state.
+
+VERIFY:
+`pnpm verify` from clean clone must run format, lint, strict TS, import-boundary/schema/content checks, unit/property tests, event reconstruction, twin/fidelity, simulation invariants, policy validation/optimizer, receipt replay, isolated oracle/regret, baselines/ablations/sensitivity, migrations/corruption, performance, build, Playwright real-attempt→policy→real-retest flow, offline, accessibility smoke. Any child failure means fail.
+
+CLAUDE REVIEW MUST ATTACK:
+synthetic leakage into production; fake personalization; browser-trusted correctness; event tampering; weak cold start; statistical overclaim; circular eval; duplicate core logic; nondeterminism; invalid state machines; undeployable policies; stale worker results; arbitrary-weight fragility; receipt provenance; migration/corruption; privacy/security; benchmark theater; docs/artifact drift. Every finding: P0/P1/P2/P3, concrete failure, exact evidence, smallest robust fix, regression test. Zero unresolved P0/P1.
+
+FORBIDDEN:
+synthetic learner history in production; official SAT score predictions/gains; efficacy guarantees; causal wording from observational data; copied official questions; LLM-controlled policy decisions; duplicate intelligence implementation; Math.random in critical paths; cosmetic HIGH fidelity; manual fake metrics; hidden network dependency; unresolved P0/P1 release issues.
+
+FINAL STANDARD:
+Claude can trace an ACTUAL learner's click/timing/navigation → immutable event → sealed graded attempt → feature → uncertain twin → measured fidelity → posterior worlds → counterfactual policy comparison → autonomous receipt → ACTUAL retest → retain/revoke/revise, entirely from code/persisted artifacts, without trusting synthetic personas, LLM output, screenshots, or narration.
