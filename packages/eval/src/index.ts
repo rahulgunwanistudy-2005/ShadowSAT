@@ -22,3 +22,4 @@ export {
   type ClassRecovery,
 } from './metrics/recovery.js';
 export { alwaysNatural, highestMeanPolicy } from './baselines/baselines.js';
+export { fitTwinFrom, fitAndDecide, type DecideResult } from './harness.js';
