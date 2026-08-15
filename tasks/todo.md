@@ -12,7 +12,7 @@
 ### Phase plan (0 → 19)
 
 - [x] Phase 0 — constitution/repro: monorepo, strict TS, lint/format, PRNG, canonical serialize, SHA-256, versions, import-boundary CI, `pnpm verify` skeleton ✅ verify green (24 tests)
-- [ ] Phase 1 — original content micro-bank + trusted grader
+- [x] Phase 1 — original content micro-bank (16 items, 11 classes) + trusted grader ✅ golden digest locked
 - [ ] Phase 2 — minimal real attempt instrumentation shell (web)
 - [ ] Phase 3 — ledger + reconstruction/state machines + sealing
 - [ ] Phase 4 — deterministic feature engine

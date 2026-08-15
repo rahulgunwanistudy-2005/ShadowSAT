@@ -43,5 +43,5 @@ pnpm install
 pnpm verify   # format · lint · typecheck · import boundaries · tests (+ web build when present)
 ```
 
-Build status by phase: see [`tasks/todo.md`](tasks/todo.md). Currently **Phase 0** (constitution
-and reproducibility primitives).
+Build status by phase: see [`tasks/todo.md`](tasks/todo.md). Done: **Phase 0** (constitution &
+reproducibility) and **Phase 1** (original 16-item micro-bank + trusted grader).
