@@ -51,3 +51,6 @@ export {
   DEFAULT_CANDIDATE_CONFIG,
   type CandidateConfig,
 } from './policy/generate.js';
+
+// Robust optimizer (Phase 9).
+export { optimizePolicy, DEFAULT_OBJECTIVE, type OptimizeRequest } from './optimizer/optimize.js';

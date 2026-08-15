@@ -10,3 +10,4 @@ export * from './fidelity.js';
 export * from './module.js';
 export * from './policy.js';
 export * from './simulation.js';
+export * from './decision.js';
