@@ -36,3 +36,10 @@ export {
 // Prequential fidelity + abstention gate (Phase 6).
 export { evaluateFidelity, policySearchGate } from './fidelity/evaluate.js';
 export { DEFAULT_FIDELITY_CONFIG, type FidelityConfig } from './fidelity/config.js';
+
+// Counterfactual simulator (Phase 7).
+export { defineBlueprint } from './simulation/blueprint.js';
+export { sampleWorld, type World, type WorldParams } from './simulation/world.js';
+export { simulateModule, runSimulations, type SimulationRequest } from './simulation/simulate.js';
+export { DEFAULT_SIM_CONFIG, type SimConfig } from './simulation/config.js';
+export { definePolicy, NATURAL_POLICY } from './policy/policy.js';

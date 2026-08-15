@@ -18,7 +18,7 @@
 - [x] Phase 4 — deterministic feature engine ✅ pure, digest-stable, missing≠zero
 - [x] Phase 5 — real-student twin ✅ BB correctness+shrinkage, hierarchical log-time, gated associations, evidence ladder
 - [x] Phase 6 — prequential fidelity + abstention ✅ prequential Brier/ECE/coverage, gate → COLLECT_MORE_EVIDENCE
-- [ ] Phase 7 — counterfactual simulator
+- [x] Phase 7 — counterfactual simulator ✅ posterior worlds, deterministic timed-module SM, exact world count
 - [ ] Phase 8 — deployable policy DSL + candidate generator
 - [ ] Phase 9 — robust optimizer
 - [ ] Phase 10 — decision receipts + replay CLI

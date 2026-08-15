@@ -7,3 +7,6 @@ export * from './attempt.js';
 export * from './features.js';
 export * from './twin.js';
 export * from './fidelity.js';
+export * from './module.js';
+export * from './policy.js';
+export * from './simulation.js';
