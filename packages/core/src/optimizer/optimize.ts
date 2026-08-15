@@ -4,12 +4,13 @@ import type {
   Policy,
   PolicyDecision,
   PolicyDistribution,
-  SimBatch,
   SimResult,
   TwinSnapshot,
 } from '@shadowsat/contracts';
 import { digest } from '../canonical/digest.js';
-import { runSimulations } from '../simulation/simulate.js';
+import { Rng } from '../rng/rng.js';
+import { simulateModule } from '../simulation/simulate.js';
+import { sampleWorld, type World } from '../simulation/world.js';
 import { DEFAULT_SIM_CONFIG, type SimConfig } from '../simulation/config.js';
 
 export const DEFAULT_OBJECTIVE: ObjectiveConfig = {
@@ -48,18 +49,19 @@ function quantile(sorted: readonly number[], q: number): number {
 
 function distributionFor(
   policy: Policy,
-  batch: SimBatch,
+  results: readonly SimResult[],
+  worlds: number,
   obj: ObjectiveConfig,
 ): PolicyDistribution {
-  const correct = batch.results.map((r) => r.correct);
+  const correct = results.map((r) => r.correct);
   const sortedCorrect = [...correct].sort((a, b) => a - b);
   const correctMean = mean(correct);
   const correctSd = sd(correct, correctMean);
   const correctLowerTail = quantile(sortedCorrect, obj.tailQuantile);
-  const unansweredMean = mean(batch.results.map((r) => r.unanswered));
-  const total = batch.results[0] ? batch.results[0].answered + batch.results[0].unanswered : 0;
-  const completionMean = total > 0 ? mean(batch.results.map((r) => r.answered / total)) : 0;
-  const timeReserveMeanSec = mean(batch.results.map((r) => r.timeReserveSec));
+  const unansweredMean = mean(results.map((r) => r.unanswered));
+  const total = results[0] ? results[0].answered + results[0].unanswered : 0;
+  const completionMean = total > 0 ? mean(results.map((r) => r.answered / total)) : 0;
+  const timeReserveMeanSec = mean(results.map((r) => r.timeReserveSec));
   const complexity = policy.rules.length;
   // Tail penalty: dispersion of the lower tail from the mean (robustness cost).
   const tailPenalty = Math.max(0, correctMean - correctLowerTail);
@@ -73,7 +75,7 @@ function distributionFor(
   return {
     policyId: policy.policyId,
     policyName: policy.name,
-    worlds: batch.worlds,
+    worlds,
     correctMean,
     correctSd,
     correctLowerTail,
@@ -127,12 +129,36 @@ export function optimizePolicy(
     ? [...candidates]
     : [currentPolicy, ...candidates];
 
-  const batches = new Map<string, SimBatch>();
+  // Pre-sample each posterior world ONCE and reuse it across every candidate.
+  // World sampling depends only on the seed (not the policy), so this is
+  // byte-identical to evaluating each policy with its own runSimulations call —
+  // just without redundantly re-drawing the (expensive) worlds per candidate.
+  const worlds: World[] = new Array(request.worlds);
+  const worldRngs: Rng[] = new Array(request.worlds);
+  const seeds: string[] = new Array(request.worlds);
+  for (let i = 0; i < request.worlds; i++) {
+    const seed = `${request.seedBase}/w/${i}`;
+    const worldRng = Rng.fromSeed(seed);
+    seeds[i] = seed;
+    worldRngs[i] = worldRng;
+    worlds[i] = sampleWorld(twin, worldRng);
+  }
+
+  const resultsByPolicy = new Map<string, SimResult[]>();
   const dists: PolicyDistribution[] = [];
   for (const policy of pool) {
-    const batch = runSimulations(twin, blueprint, policy, request, simConfig);
-    batches.set(policy.policyId, batch);
-    dists.push(distributionFor(policy, batch, objective));
+    const results: SimResult[] = new Array(request.worlds);
+    for (let i = 0; i < request.worlds; i++) {
+      // Identical to runSimulations: the sim stream is worldRng.fork('sim'); fork
+      // re-derives from the stream id, so re-forking per policy is deterministic.
+      const simRng = worldRngs[i]!.fork('sim');
+      results[i] = {
+        ...simulateModule(blueprint, policy, worlds[i]!, simRng, simConfig),
+        seed: seeds[i]!,
+      };
+    }
+    resultsByPolicy.set(policy.policyId, results);
+    dists.push(distributionFor(policy, results, request.worlds, objective));
   }
 
   // Deterministic ranking: utility desc, tie-broken by lower complexity then policyId.
@@ -157,8 +183,8 @@ export function optimizePolicy(
   } else {
     expectedUtilityDelta = best.utility - current.utility;
     switchProbability = pairedWinProbability(
-      batches.get(best.policyId)!.results,
-      batches.get(currentPolicy.policyId)!.results,
+      resultsByPolicy.get(best.policyId)!,
+      resultsByPolicy.get(currentPolicy.policyId)!,
     );
     const deltaOk = expectedUtilityDelta >= objective.minUtilityDelta;
     const probOk = switchProbability >= objective.minSwitchProbability;

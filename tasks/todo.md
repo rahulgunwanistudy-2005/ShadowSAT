@@ -26,7 +26,7 @@
 - [x] Phase 12 — longitudinal state + migrations ✅ KV drivers (memory+IndexedDB), repository, migrations, export/import, corruption/delete
 - [x] Phase 13 — isolated synthetic truth/oracle eval harness ✅ recovery + regret under known truth, firewalled
 - [x] Phase 14 — baselines/ablations/sensitivity ✅ shrinkage ablation, robust≤naive regret, weight-sensitivity stability
-- [ ] Phase 15 — performance/local execution
+- [x] Phase 15 — performance/local execution ✅ paired-world reuse (byte-identical), quantile ULP early-exit; suite 20s→6s; budget test
 - [ ] Phase 16 — privacy/security/failure hardening
 - [ ] Phase 17 — minimal judge UX polish (5 screens)
 - [ ] Phase 18 — privacy-safe real pilot mode

@@ -98,8 +98,12 @@ export function betaQuantile(p: number, a: number, b: number): number {
   if (p >= 1) return 1;
   let lo = 0;
   let hi = 1;
+  // Break once the bracket reaches ULP width (mid pins to a bound) — this yields
+  // the identical double to the old 100-iteration loop, just without the ~48
+  // no-op iterations after double precision is exhausted.
   for (let i = 0; i < 100; i++) {
     const mid = (lo + hi) / 2;
+    if (mid <= lo || mid >= hi) break;
     if (regularizedIncompleteBeta(mid, a, b) < p) lo = mid;
     else hi = mid;
   }
