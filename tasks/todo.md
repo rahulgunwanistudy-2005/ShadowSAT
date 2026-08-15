@@ -30,7 +30,7 @@
 - [x] Phase 16 — privacy/security/failure hardening ✅ service-worker offline, import/corruption guards, Playwright e2e (attempt→twin→persist, offline, a11y)
 - [x] Phase 17 — minimal judge UX polish ✅ 5 screens, direct engine numbers, honest evidence-language footer
 - [x] Phase 18 — privacy-safe pilot mode ✅ explicit-action export/import of local learner bundle
-- [ ] Phase 19 — adversarial audit; fix all P0/P1
+- [x] Phase 19 — adversarial audit ✅ 17 vectors reviewed, README drift fixed, zero unresolved P0/P1 (docs/audit.md)
 
 ### Stack (confirmed)
 

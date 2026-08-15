@@ -29,9 +29,14 @@ student's next real attempt.
 
 ```
 packages/contracts   shared types, version model, evidence classes
-packages/core        the engine (canonical · rng · hash · … telemetry/twin/sim/policy/receipt)
-apps/                cli, web (minimal real attempt/instrumentation UI)
+packages/core        the engine (canonical · rng · hash · grading · telemetry · features ·
+                     twin · fidelity · simulation · policy · optimizer · receipt · verification)
+packages/content     original SAT-style micro-bank + trusted grader inputs
+packages/persistence offline store (IndexedDB / in-memory) + migrations
+packages/eval        TEST-ONLY synthetic truth / oracle / recovery / regret (firewalled)
+apps/                cli (fit / decide / replay / verify), web (minimal real attempt UI)
 tools/boundaries     executable architecture laws (import firewall)
+e2e/                 Playwright real-attempt / offline / a11y specs
 scripts/verify.mjs   one-command gate (pnpm verify)
 docs/manifesto       authoritative spec
 ```
@@ -40,8 +45,28 @@ docs/manifesto       authoritative spec
 
 ```bash
 pnpm install
-pnpm verify   # format · lint · typecheck · import boundaries · tests (+ web build when present)
+pnpm verify   # format · lint · typecheck · import boundaries · tests · web build
 ```
 
-Build status by phase: see [`tasks/todo.md`](tasks/todo.md). Done: **Phase 0** (constitution &
-reproducibility) and **Phase 1** (original 16-item micro-bank + trusted grader).
+Run the app:
+
+```bash
+pnpm --filter @shadowsat/web dev     # http://localhost:5173
+```
+
+Drive the loop from the CLI (real content):
+
+```bash
+pnpm --filter @shadowsat/cli exec tsx src/main.ts make-demo-bundle b.json
+pnpm --filter @shadowsat/cli exec tsx src/main.ts decide b.json --out r.json
+pnpm --filter @shadowsat/cli exec tsx src/main.ts replay-receipt r.json b.json   # regenerates the digest
+```
+
+End-to-end Playwright flow (needs browsers): `npx playwright install && SHADOWSAT_E2E=1 pnpm verify`.
+
+## Build status
+
+All phases **0–19 complete** — see [`tasks/todo.md`](tasks/todo.md) and the phase-by-phase git
+history. The full loop (real attempt → twin → fidelity gate → counterfactual simulation → robust
+decision → immutable receipt → policy-aware retest → verify) runs both in the browser and via the
+CLI, offline, with zero required PII. Adversarial audit: [`docs/audit.md`](docs/audit.md).
