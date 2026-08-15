@@ -19,7 +19,7 @@
 - [x] Phase 5 — real-student twin ✅ BB correctness+shrinkage, hierarchical log-time, gated associations, evidence ladder
 - [x] Phase 6 — prequential fidelity + abstention ✅ prequential Brier/ECE/coverage, gate → COLLECT_MORE_EVIDENCE
 - [x] Phase 7 — counterfactual simulator ✅ posterior worlds, deterministic timed-module SM, exact world count
-- [ ] Phase 8 — deployable policy DSL + candidate generator
+- [x] Phase 8 — deployable policy DSL + candidate generator ✅ semantic validation + evidence-driven, deduped, bounded
 - [ ] Phase 9 — robust optimizer
 - [ ] Phase 10 — decision receipts + replay CLI
 - [ ] Phase 11 — policy-aware retest/verification

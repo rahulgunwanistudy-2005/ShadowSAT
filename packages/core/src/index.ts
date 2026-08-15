@@ -43,3 +43,11 @@ export { sampleWorld, type World, type WorldParams } from './simulation/world.js
 export { simulateModule, runSimulations, type SimulationRequest } from './simulation/simulate.js';
 export { DEFAULT_SIM_CONFIG, type SimConfig } from './simulation/config.js';
 export { definePolicy, NATURAL_POLICY } from './policy/policy.js';
+
+// Policy DSL: validation + candidate generation (Phase 8).
+export { validatePolicy, type PolicyProblem } from './policy/validate.js';
+export {
+  generateCandidates,
+  DEFAULT_CANDIDATE_CONFIG,
+  type CandidateConfig,
+} from './policy/generate.js';
