@@ -22,7 +22,7 @@
 - [x] Phase 8 — deployable policy DSL + candidate generator ✅ semantic validation + evidence-driven, deduped, bounded
 - [x] Phase 9 — robust optimizer ✅ paired worlds, robust utility, KEEP/SWITCH/COLLECT with dual thresholds
 - [x] Phase 10 — decision receipts + replay CLI ✅ content-addressed receipt, pnpm shadowsat replay-receipt regenerates digest
-- [ ] Phase 11 — policy-aware retest/verification
+- [x] Phase 11 — policy-aware retest/verification ✅ RETAIN/REVISE/REVOKE/COLLECT, CLI closes loop end-to-end
 - [ ] Phase 12 — longitudinal state + migrations
 - [ ] Phase 13 — isolated synthetic truth/oracle eval harness
 - [ ] Phase 14 — baselines/ablations/sensitivity/stress

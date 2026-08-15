@@ -12,3 +12,4 @@ export * from './policy.js';
 export * from './simulation.js';
 export * from './decision.js';
 export * from './receipt.js';
+export * from './verification.js';

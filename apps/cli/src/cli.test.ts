@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { makeDemoBundle } from './demo.js';
-import { decide, replay } from './engine.js';
+import { makeDemoBundle, makeRetestBundle } from './demo.js';
+import { decide, replay, verify } from './engine.js';
 
 describe('CLI engine (Phase 10 exit criterion)', () => {
   const bundle = makeDemoBundle();
@@ -23,5 +23,16 @@ describe('CLI engine (Phase 10 exit criterion)', () => {
     const { receipt } = decide(bundle);
     const tampered = { ...bundle, ledgers: bundle.ledgers.slice(0, 3) };
     expect(replay(receipt, tampered).ok).toBe(false);
+  });
+
+  it('closes the loop: verify-retest returns a verdict from a real retest', () => {
+    const { receipt } = decide(bundle);
+    const retest = makeRetestBundle(receipt.selectedPolicyId);
+    const { verification } = verify(receipt, bundle, retest);
+    expect(['RETAIN_POLICY', 'REVISE_POLICY', 'REVOKE_POLICY', 'COLLECT_MORE_EVIDENCE']).toContain(
+      verification.verdict,
+    );
+    expect(verification.deployedAsExpected).toBe(true);
+    expect(verification.verificationDigest).toMatch(/^[0-9a-f]{64}$/);
   });
 });

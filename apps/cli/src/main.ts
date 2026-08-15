@@ -3,8 +3,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { CONTENT_MANIFEST, QUESTION_CLASSES } from '@shadowsat/content';
 import type { DecisionReceipt } from '@shadowsat/contracts';
 import type { AttemptBundle } from './bundle.js';
-import { decide, replay } from './engine.js';
-import { makeDemoBundle } from './demo.js';
+import { decide, replay, verify } from './engine.js';
+import { makeDemoBundle, makeRetestBundle } from './demo.js';
 
 function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -16,6 +16,8 @@ Commands:
   make-demo-bundle <out.json>            Write a runnable demo bundle from the content bank
   decide <bundle.json> [--out r.json]    Run the full pipeline; print the decision, optionally save the receipt
   replay-receipt <receipt.json> <bundle.json>   Recompute the receipt from evidence and verify the digest
+  make-retest-bundle <receipt.json> <out.json>  Write a demo retest taken under the receipt's deployed policy
+  verify-retest <receipt.json> <prior.json> <retest.json>   RETAIN/REVISE/REVOKE from the real retest
   content                                Print the content manifest summary
 `;
 
@@ -63,6 +65,26 @@ function main(argv: readonly string[]): number {
       }
       console.log(`✗ MISMATCH — differs in: ${result.mismatches.join(', ') || '(digest only)'}`);
       return 1;
+    }
+    case 'make-retest-bundle': {
+      const [receiptPath, out] = rest;
+      if (!receiptPath || !out) return usage('make-retest-bundle needs <receipt.json> <out.json>');
+      const receipt = readJson<DecisionReceipt>(receiptPath);
+      writeFileSync(out, JSON.stringify(makeRetestBundle(receipt.selectedPolicyId), null, 2));
+      console.log(`Wrote retest bundle (under ${receipt.selectedPolicyId}) → ${out}`);
+      return 0;
+    }
+    case 'verify-retest': {
+      const [receiptPath, priorPath, retestPath] = rest;
+      if (!receiptPath || !priorPath || !retestPath)
+        return usage('verify-retest needs <receipt.json> <prior.json> <retest.json>');
+      const { summary } = verify(
+        readJson<DecisionReceipt>(receiptPath),
+        readJson<AttemptBundle>(priorPath),
+        readJson<AttemptBundle>(retestPath),
+      );
+      console.log(summary);
+      return 0;
     }
     default:
       return usage(cmd ? `unknown command: ${cmd}` : undefined);

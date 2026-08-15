@@ -64,3 +64,6 @@ export {
   type DecisionPipelineResult,
   type ReplayResult,
 } from './receipt/pipeline.js';
+
+// Policy-aware retest verification (Phase 11).
+export { verifyRetest, type VerifyRetestInput } from './verification/verify.js';

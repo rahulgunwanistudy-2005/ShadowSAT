@@ -80,3 +80,29 @@ export function makeDemoBundle(attempts = 5): AttemptBundle {
     ledgers,
   };
 }
+
+/** A single-attempt retest bundle taken under the deployed policy (for verify-retest). */
+export function makeRetestBundle(deployedPolicyId: string): AttemptBundle {
+  const base = makeDemoBundle(1);
+  const chosen = [
+    ...ALL_QUESTIONS.filter((q) => q.section === 'math').slice(0, 5),
+    ...ALL_QUESTIONS.filter((q) => q.section === 'reading-writing').slice(0, 3),
+  ];
+  const b = new LedgerBuilder({
+    attemptId: asAttemptId('retest-0'),
+    sessionId: asSessionId('retest-0'),
+    learnerId: asLearnerId('demo-learner'),
+    moduleId: 'baseline',
+    contentVersion: CONTENT_VERSION,
+    plannedQuestionIds: chosen.map((q) => q.questionId),
+    deployedPolicyId,
+  });
+  for (const q of chosen) {
+    const ans = answerFor(q, q.section === 'math');
+    b.present(q.questionId)
+      .wait(q.section === 'math' ? 30_000 : 62_000)
+      .select(q.questionId, ans)
+      .submitQuestion(q.questionId, ans);
+  }
+  return { ...base, ledgers: [[...b.submitAttempt('completed')]] };
+}
