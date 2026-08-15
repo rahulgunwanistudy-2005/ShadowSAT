@@ -10,7 +10,7 @@ import type {
 } from '@shadowsat/contracts';
 import { NATURAL_POLICY } from '@shadowsat/core';
 import type { LearnerRepository } from '@shadowsat/persistence';
-import { getOrCreateLearner, openRepo, resetLearner } from './store.js';
+import { getOrCreateLearner, openRepo, resetLearner, setCurrentLearner } from './store.js';
 import { analyze, sealAndStore, tryVerifyRetest } from './engine.js';
 import { AttemptRunner, clearInProgress } from './AttemptRunner.js';
 
@@ -75,6 +75,31 @@ export function App(): JSX.Element {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function exportData(): Promise<void> {
+    if (!state) return;
+    const bundle = await state.repo.exportLearner(state.learnerId);
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `shadowsat-${String(state.learnerId).slice(0, 8)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function importData(file: File): Promise<void> {
+    if (!state) return;
+    const bundle = JSON.parse(await file.text()) as Awaited<
+      ReturnType<typeof state.repo.exportLearner>
+    >;
+    if (await state.repo.hasLearner(bundle.learnerId)) {
+      await state.repo.deleteLearner(bundle.learnerId);
+    }
+    await state.repo.importLearner(bundle);
+    setCurrentLearner(bundle.learnerId as string);
+    await load();
   }
 
   if (screen === 'attempt') {
@@ -227,6 +252,20 @@ export function App(): JSX.Element {
       )}
 
       <section className="card muted">
+        <button onClick={() => void exportData()}>Export my data</button>
+        <label className="importbtn">
+          Import
+          <input
+            type="file"
+            accept="application/json"
+            hidden
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void importData(f);
+              e.target.value = '';
+            }}
+          />
+        </label>
         <button
           onClick={() => {
             clearInProgress();
@@ -234,10 +273,16 @@ export function App(): JSX.Element {
             void load();
           }}
         >
-          Reset local learner
+          New local learner
         </button>
         <span className="learner">learner {String(state.learnerId).slice(0, 8)}…</span>
       </section>
+
+      <footer className="disclaimer">
+        ShadowSAT reports only what it observed for <em>this</em> learner under the configured model
+        — never an SAT score, a score gain, or a causal claim. All computation is local; your data
+        never leaves this device unless you export it.
+      </footer>
     </main>
   );
 }

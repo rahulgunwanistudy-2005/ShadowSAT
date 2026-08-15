@@ -28,3 +28,7 @@ export async function getOrCreateLearner(): Promise<LearnerId> {
 export function resetLearner(): void {
   localStorage.removeItem(LEARNER_KEY);
 }
+
+export function setCurrentLearner(id: string): void {
+  localStorage.setItem(LEARNER_KEY, id);
+}
