@@ -5,6 +5,7 @@ import type { LearnerRepository } from '@shadowsat/persistence';
 import { asAttemptId, asSessionId, type LearnerId } from '@shadowsat/contracts';
 import { AttemptSession } from './session.js';
 import { BASELINE_QUESTION_IDS, BASELINE_TOTAL_SEC } from './module.js';
+import { Icon } from './ui.js';
 
 const IN_PROGRESS_KEY = 'shadowsat.inProgressAttempt';
 
@@ -129,20 +130,45 @@ export function AttemptRunner(props: {
   const mins = Math.floor(remaining / 60);
   const secs = Math.floor(remaining % 60);
 
+  const R = 15;
+  const C = 2 * Math.PI * R;
+  const frac = Math.max(0, Math.min(1, remaining / BASELINE_TOTAL_SEC));
+  const danger = remaining < 30;
+  const flagged = !!view.flags[view.questionId as string];
+
   return (
-    <div className="runner">
-      <div className="runner-bar">
-        <span>
-          Question {view.index + 1} / {view.plannedCount}
-        </span>
-        <span className={remaining < 30 ? 'clock danger' : 'clock'}>
-          ⏱ {mins}:{secs.toString().padStart(2, '0')}
-        </span>
+    <div className="runner reveal">
+      <div className="runner-top">
+        <div
+          className="progress-dots"
+          aria-label={`Question ${view.index + 1} of ${view.plannedCount}`}
+        >
+          {Array.from({ length: view.plannedCount }).map((_, i) => (
+            <i key={i} className={i === view.index ? 'cur' : i < view.index ? 'done' : ''} />
+          ))}
+        </div>
+        <div className={danger ? 'clockring danger' : 'clockring'}>
+          <svg width="34" height="34" viewBox="0 0 34 34">
+            <circle className="track" cx="17" cy="17" r={R} fill="none" strokeWidth="3" />
+            <circle
+              className="fill"
+              cx="17"
+              cy="17"
+              r={R}
+              fill="none"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray={C}
+              strokeDashoffset={C * (1 - frac)}
+            />
+          </svg>
+          {mins}:{secs.toString().padStart(2, '0')}
+        </div>
       </div>
 
       {cues.length > 0 && (
         <div className="cues">
-          <strong>Policy cues:</strong>
+          <div className="eyebrow">Deployed policy · cues</div>
           <ul>
             {cues.map((c, i) => (
               <li key={i}>{c}</li>
@@ -167,7 +193,8 @@ export function AttemptRunner(props: {
                   rerender();
                 }}
               >
-                <b>{c.id}</b> {c.text}
+                <span className="key">{c.id}</span>
+                <span>{c.text}</span>
               </button>
             );
           })}
@@ -175,7 +202,7 @@ export function AttemptRunner(props: {
       ) : (
         <input
           className="gridin"
-          placeholder="Enter your answer"
+          placeholder="Type your answer"
           value={current?.kind === 'grid-in' ? current.value : ''}
           onChange={(e) => {
             session.select({ kind: 'grid-in', value: e.target.value });
@@ -184,19 +211,21 @@ export function AttemptRunner(props: {
         />
       )}
 
-      <div className="confidence">
-        Confidence:
-        {[
-          ['Low', 0.2],
-          ['Med', 0.5],
-          ['High', 0.75],
-          ['Sure', 0.9],
-        ].map(([label, v]) => (
+      <div className="confbar">
+        <span>Confidence</span>
+        {(
+          [
+            ['Low', 0.2],
+            ['Med', 0.5],
+            ['High', 0.75],
+            ['Sure', 0.9],
+          ] as const
+        ).map(([label, v]) => (
           <button
-            key={label as string}
+            key={label}
             className={view.confidences[view.questionId as string] === v ? 'chip selected' : 'chip'}
             onClick={() => {
-              session.setConfidence(v as number);
+              session.setConfidence(v);
               rerender();
             }}
           >
@@ -207,23 +236,26 @@ export function AttemptRunner(props: {
 
       <div className="runner-actions">
         <button
+          className={flagged ? 'btn' : 'btn ghost'}
           onClick={() => {
             session.toggleFlag();
             rerender();
           }}
         >
-          {view.flags[view.questionId as string] ? '🚩 Unflag' : '⚑ Flag'}
+          <Icon.flag /> {flagged ? 'Flagged' : 'Flag'}
         </button>
         <button
+          className="btn ghost"
           onClick={() => {
             session.prev();
             rerender();
           }}
           disabled={view.index === 0}
         >
-          ‹ Prev
+          Prev
         </button>
         <button
+          className="btn grow"
           onClick={() => {
             session.submitCurrent();
             session.next();
@@ -231,10 +263,10 @@ export function AttemptRunner(props: {
           }}
           disabled={view.index === view.plannedCount - 1}
         >
-          Submit & Next ›
+          Submit & next <Icon.arrow />
         </button>
         <button
-          className="primary"
+          className="btn primary"
           onClick={() => {
             session.submitCurrent();
             finish('completed');

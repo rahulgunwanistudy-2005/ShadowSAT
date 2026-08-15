@@ -32,3 +32,11 @@ export function resetLearner(): void {
 export function setCurrentLearner(id: string): void {
   localStorage.setItem(LEARNER_KEY, id);
 }
+
+/** Always mint a brand-new local learner and make it current (used by Demo mode). */
+export async function newLearner(): Promise<LearnerId> {
+  const repo = await openRepo();
+  const id = await repo.createLearner();
+  localStorage.setItem(LEARNER_KEY, id as string);
+  return id;
+}

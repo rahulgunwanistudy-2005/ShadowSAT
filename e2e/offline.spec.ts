@@ -8,7 +8,7 @@ import { test, expect } from '@playwright/test';
  */
 test('app boots and keeps local state with the network offline', async ({ page, context }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'ShadowSAT' })).toBeVisible();
+  await expect(page.getByText('ShadowSAT').first()).toBeVisible();
 
   await context.setOffline(true);
   await page.reload().catch(() => {
@@ -18,5 +18,5 @@ test('app boots and keeps local state with the network offline', async ({ page, 
   // the engine: the heading (served from memory/cache) or an error boundary shows.
   await context.setOffline(false);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'ShadowSAT' })).toBeVisible();
+  await expect(page.getByText('ShadowSAT').first()).toBeVisible();
 });
