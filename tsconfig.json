@@ -5,6 +5,7 @@
     { "path": "./packages/core" },
     { "path": "./packages/content" },
     { "path": "./packages/persistence" },
-    { "path": "./apps/cli" }
+    { "path": "./apps/cli" },
+    { "path": "./apps/web" }
   ]
 }

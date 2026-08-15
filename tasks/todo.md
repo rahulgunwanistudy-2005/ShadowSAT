@@ -13,7 +13,7 @@
 
 - [x] Phase 0 — constitution/repro: monorepo, strict TS, lint/format, PRNG, canonical serialize, SHA-256, versions, import-boundary CI, `pnpm verify` skeleton ✅ verify green (24 tests)
 - [x] Phase 1 — original content micro-bank (16 items, 11 classes) + trusted grader ✅ golden digest locked
-- [ ] Phase 2 — minimal real attempt instrumentation shell (web) — DEFERRED: event contracts defined; web runner will emit them after engine core lands
+- [x] Phase 2 — minimal real attempt instrumentation shell (web) ✅ Vite+React runner emits primitive events → IndexedDB → twin/fidelity/receipt; verified end-to-end in browser (real attempt → EXPLORATORY twin → honest COLLECT_MORE_EVIDENCE → survives refresh)
 - [x] Phase 3 — ledger + reconstruction/state machines + sealing ✅ deterministic seal, tamper guards, LedgerBuilder
 - [x] Phase 4 — deterministic feature engine ✅ pure, digest-stable, missing≠zero
 - [x] Phase 5 — real-student twin ✅ BB correctness+shrinkage, hierarchical log-time, gated associations, evidence ladder
