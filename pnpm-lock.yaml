@@ -42,6 +42,22 @@ importers:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.20.1)(supports-color@7.2.0)
 
+  apps/cli:
+    dependencies:
+      '@shadowsat/content':
+        specifier: workspace:*
+        version: link:../../packages/content
+      '@shadowsat/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@shadowsat/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+    devDependencies:
+      tsx:
+        specifier: ^4.19.2
+        version: 4.23.12
+
   packages/content:
     dependencies:
       '@shadowsat/contracts':

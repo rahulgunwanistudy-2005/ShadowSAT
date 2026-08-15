@@ -1,0 +1,20 @@
+{
+  "name": "@shadowsat/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "shadowsat": "./src/main.ts"
+  },
+  "scripts": {
+    "shadowsat": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@shadowsat/contracts": "workspace:*",
+    "@shadowsat/content": "workspace:*",
+    "@shadowsat/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}

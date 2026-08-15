@@ -54,3 +54,13 @@ export {
 
 // Robust optimizer (Phase 9).
 export { optimizePolicy, DEFAULT_OBJECTIVE, type OptimizeRequest } from './optimizer/optimize.js';
+
+// Decision pipeline + immutable receipt + replay (Phase 10).
+export {
+  runDecisionPipeline,
+  replayReceipt,
+  type DecisionPipelineInput,
+  type DecisionPipelineConfig,
+  type DecisionPipelineResult,
+  type ReplayResult,
+} from './receipt/pipeline.js';

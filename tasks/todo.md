@@ -21,7 +21,7 @@
 - [x] Phase 7 — counterfactual simulator ✅ posterior worlds, deterministic timed-module SM, exact world count
 - [x] Phase 8 — deployable policy DSL + candidate generator ✅ semantic validation + evidence-driven, deduped, bounded
 - [x] Phase 9 — robust optimizer ✅ paired worlds, robust utility, KEEP/SWITCH/COLLECT with dual thresholds
-- [ ] Phase 10 — decision receipts + replay CLI
+- [x] Phase 10 — decision receipts + replay CLI ✅ content-addressed receipt, pnpm shadowsat replay-receipt regenerates digest
 - [ ] Phase 11 — policy-aware retest/verification
 - [ ] Phase 12 — longitudinal state + migrations
 - [ ] Phase 13 — isolated synthetic truth/oracle eval harness
